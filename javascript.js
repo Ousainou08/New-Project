@@ -46,8 +46,7 @@ function playGame() {
         console.log("It's a tie overall!");
     }
 }
-console.log(getComputerChoice());
-console.log(getHumanChoice());
+
 playGame();
 // This code implements a simple Rock, Paper, Scissors game where the user plays against the computer.
 // The game consists of 5 rounds, and the scores are tracked for both the user and the computer.
