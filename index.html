@@ -4,8 +4,85 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rock Paper Scissors</title>
+<script src="/javascript.js" defer></script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #1d7e76, #1455ce);
+            font-size: 20px;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        #game button {
+            margin: 10px;
+            padding: 10px 20px;
+            font-size: 16px;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+        #score {
+            margin-top: 20px;
+            font-size: 20px;
+        }
+    </style>
 </head>
 <body>
-    <script src="javascript.js"></script>
+    <h1>Rock Paper Scissors</h1>
+    <div id="game">
+        <button id="rock">Rock</button>
+        <button id="paper">Paper</button>
+        <button id="scissors">Scissors</button>
+    </div>
+    <div id="result"></div>
+    <div id="score">
+        <p>Player Score: <span id="player-score">0</span></p>
+        <p>Computer Score: <span id="computer-score">0</span></p>
+    </div>
+    <button id="reset">Reset Game</button>
+    <script>
+        document.getElementById('reset').addEventListener('click', function() {
+            document.getElementById('player-score').textContent = '0';
+            document.getElementById('computer-score').textContent = '0';
+            document.getElementById('result').textContent = '';
+        });
+    </script>
+    <script>
+        const choices = ['rock', 'paper', 'scissors'];
+        let playerScore = 0;
+        let computerScore = 0;  
+        const resultDiv = document.getElementById('result');
+        const playerScoreSpan = document.getElementById('player-score');
+        const computerScoreSpan = document.getElementById('computer-score');
+        const buttons = document.querySelectorAll('#game button');
+        buttons.forEach(button => {
+            button.addEventListener('click', function() {
+                const playerChoice = this.id;
+                const computerChoice = choices[Math.floor(Math.random() * choices.length)];
+                let result = '';
+
+                if (playerChoice === computerChoice) {
+                    result = 'It\'s a tie!';
+                } else if (
+                    (playerChoice === 'rock' && computerChoice === 'scissors') ||
+                    (playerChoice === 'paper' && computerChoice === 'rock') ||
+                    (playerChoice === 'scissors' && computerChoice === 'paper')
+                ) {
+                    result = 'You win!';
+                    playerScore++;
+                } else {
+                    result = 'You lose!';
+                    computerScore++;
+                }
+
+                resultDiv.textContent = `You chose ${playerChoice}, computer chose ${computerChoice}. ${result}`;
+                playerScoreSpan.textContent = playerScore;
+                computerScoreSpan.textContent = computerScore;
+            });
+        });
+    </script>
+</script>
+</div>
 </body>
 </html>
